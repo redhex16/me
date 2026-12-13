@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,6 +8,14 @@
   <title>redhex16 · justprompt.dev</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23ffb74c'/%3E%3Cpath d='m8 12 8 8-8 8m12 0h11' fill='none' stroke='%23101112' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="canonical" href="https://justprompt.dev/">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    } catch {
+      // Storage can be disabled by browser privacy settings.
+    }
+  </script>
   <link rel="stylesheet" href="./style.css">
   <script defer src="./profile.js"></script>
   <script defer src="./cat-frames.js"></script>
@@ -17,12 +25,20 @@
 <body>
 <div class="frame">
   <header>
-    <div class="brand"><span class="brand-icon" aria-hidden="true">›_</span><span id="brand-name">justprompt</span><span id="suffix" class="suffix">.dev</span></div>
+    <a class="brand" href="https://justprompt.dev/"><span class="brand-icon" aria-hidden="true">›_</span><span id="brand-name">justprompt</span><span id="suffix" class="suffix">.dev</span></a>
+    <div class="themes" role="radiogroup" aria-label="Color theme">
+      <input type="radio" name="theme" value="dark" aria-label="Amber" title="Amber" checked>
+      <input type="radio" name="theme" value="light" aria-label="Paper" title="Paper">
+      <input type="radio" name="theme" value="matrix" aria-label="Matrix" title="Matrix">
+      <input type="radio" name="theme" value="ocean" aria-label="Ocean" title="Ocean">
+      <input type="radio" name="theme" value="violet" aria-label="Violet" title="Violet">
+      <input type="radio" name="theme" value="sakura" aria-label="Sakura" title="Sakura">
+    </div>
   </header>
   <main>
     <section class="intro" aria-labelledby="title">
       <div class="eyebrow"><span></span>HELLO, WORLD!</div>
-      <h1 id="title"><span id="greeting">I’m</span><br><strong id="name">redhex16</strong><span class="period">.</span></h1>
+      <h1 id="title"><span id="greeting">I’m</span><br><strong id="name">redhex16</strong></h1>
       <p class="role" id="role">Software Engineer</p>
       <p class="bio" id="bio">I build software, explore security, and turn ideas into useful tools.</p>
       <nav aria-label="Social profiles">
@@ -35,9 +51,22 @@
     <section class="terminal" aria-label="Terminal">
       <div class="titlebar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="file"><span aria-hidden="true">⌁</span> profile.sh</span><span class="shell">zsh</span></div>
       <div class="screen">
-        <div class="command"><span class="prompt" aria-hidden="true">❯</span><span>./profile</span> <span class="flag">--interests</span></div>
-        <div class="art" role="img" aria-label="A tabby cat spinning in 3D ASCII art, inspired by the UIIA meme."><canvas id="art"></canvas><div class="marks"></div></div>
-        <div class="results"><div class="output-label"><span>//</span> <span id="interests-label">INTERESTS</span></div><ul id="interests"><li>Software development</li><li>Security research</li><li>Vibe code</li></ul><div class="ready" aria-hidden="true"><span>❯</span><i></i></div></div>
+        <div class="terminal-output">
+          <div id="profile-output">
+            <div class="command"><span class="prompt" aria-hidden="true">❯</span>./profile <span class="flag">--interests</span></div>
+            <div class="art" role="img" aria-label="A tabby cat spinning in 3D ASCII art, inspired by the UIIA meme."><canvas id="art"></canvas><div class="marks"></div></div>
+            <div class="output-label"><span>//</span> INTERESTS</div>
+            <ul id="interests"><li>Software development</li><li>Security research</li><li>Vibe code</li></ul>
+          </div>
+          <div id="transcript" role="log" aria-label="Command history" tabindex="0" hidden></div>
+        </div>
+        <form id="prompt" class="ready">
+          <span aria-hidden="true">❯</span>
+          <input id="command" aria-label="Terminal command" placeholder="Type help for commands" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="120">
+          <button type="submit" aria-label="Run command" title="Run command">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v10H4m6-6-6 6 6 6"/></svg>
+          </button>
+        </form>
       </div>
       <div class="term-footer"><span class="path"><b>~</b>/portfolio</span><button id="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/></svg><span>Replay</span></button><button id="motion" aria-label="Pause animation" title="Pause animation"><span aria-hidden="true">Ⅱ</span></button></div>
     </section>
